@@ -424,6 +424,11 @@ p {
   border-top: 1px solid var(--border);
 }
 
+.hero-facts-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 460px;
+}
+
 .fact-item strong {
   display: block;
   font-size: 26px;
@@ -895,6 +900,101 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* ---------- Свёрстанный блок услуг «В одном окне» ---------- */
+.all-services-box {
+  margin-top: 36px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.all-services-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.all-services-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.all-services-title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 800;
+  color: var(--surface-dark);
+  line-height: 1.2;
+}
+
+.service-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.service-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.service-tile-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.service-tile-badge-red {
+  background: var(--brand-red-soft);
+  color: var(--brand-red);
+}
+
+.service-tile h4 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--surface-dark);
+}
+
+.service-tile p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.service-tile .clean-list {
+  margin-top: 4px;
+  gap: 6px;
+}
+
+.service-tile .clean-list li {
+  font-size: 14px;
 }
 
 /* ---------- Страница Звонковеда: интерактивное демо ---------- */
@@ -1485,7 +1585,8 @@ dialog.callback-dialog::backdrop {
   }
 
   .grid-3,
-  .geo-strip {
+  .geo-strip,
+  .service-tiles {
     grid-template-columns: 1fr;
   }
 }
@@ -1521,7 +1622,8 @@ dialog.callback-dialog::backdrop {
   }
 
   .cta-box,
-  .solution-card {
+  .solution-card,
+  .all-services-box {
     padding: 24px;
   }
 }
