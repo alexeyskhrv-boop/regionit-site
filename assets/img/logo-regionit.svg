@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 98" fill="none" role="img" aria-label="РегионИТ">
+  <!-- Внешняя тёмно-синяя дуга (3 часа -> верх -> лево -> низ -> правая линия) -->
+  <path d="M90 48 A36 36 0 1 0 54 84 H390" stroke="#0B2A6F" stroke-width="12" stroke-linecap="butt"/>
+  <!-- Внутренняя красно-оранжевая дуга (3 часа -> верх -> лево -> низ -> средняя линия) -->
+  <path d="M72 48 A18 18 0 1 0 54 66 H390" stroke="#E03E1F" stroke-width="12" stroke-linecap="butt"/>
+  <!-- Текст бренда -->
+  <text x="104" y="51" fill="#E03E1F" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">РегионИТ</text>
+</svg>
