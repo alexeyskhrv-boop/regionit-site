@@ -1709,10 +1709,6 @@ dialog.callback-dialog::backdrop {
     gap: 6px 12px;
   }
 
-  .topbar-site {
-    display: none;
-  }
-
   .section {
     padding: 56px 0;
   }
