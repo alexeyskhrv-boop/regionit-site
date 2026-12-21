@@ -3,7 +3,11 @@
 Thumbs.db
 desktop.ini
 *.log
+*.jsonl
 *.tmp
+
+# Конфигурация с секретами (не публиковать в репозиторий)
+telegram-config.php
 
 # Среды разработки и редакторы
 .vscode/

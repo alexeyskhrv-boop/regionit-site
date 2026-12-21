@@ -11,8 +11,16 @@
 - `zvonkoved.html` — презентация платформы ИИ-аналитики звонков «Звонковед»
 - `talk-to-1c.html` — описание ИИ-агента для 1С «Поговори с 1С»
 - `styles.css` — единая таблица стилей сайта
-- `main.js` — скрипты модального окна, форм, мобильного меню и вкладок
+- `main.js` — скрипты модального окна, отправки форм в `send-lead.php`, мобильного меню и вкладок
+- `send-lead.php` — серверный обработчик заявок с отправкой уведомлений в Telegram
+- `telegram-config.example.php` — шаблон конфигурации бота (`telegram-config.php` добавлен в `.gitignore`)
+- `.htaccess` — защита файлов конфигурации и резервного лога заявок на Apache-хостинге
 - `logo-regionit.svg`, `favicon.svg` — векторный логотип и иконка сайта
+
+## Настройка отправки заявок на хостинге (Timeweb)
+
+1. Загрузите все HTML, CSS, JS, SVG файлы, `.htaccess` и `send-lead.php` в `public_html`.
+2. Создайте на сервере `telegram-config.php` на базе `telegram-config.example.php` и укажите `bot_token` и `chat_id`.
 
 ## Версионирование
 

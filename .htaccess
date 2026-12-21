@@ -1,0 +1,10 @@
+# Запрет прямого HTTP-доступа к конфигам и логам заявок
+<FilesMatch "^(telegram-config(\.example)?\.php|leads-backup\.jsonl)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

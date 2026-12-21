@@ -1,5 +1,5 @@
 /* ==========================================================================
-   РегионИТ — Интерактивная логика (нативный dialog, заявки, меню, WAI-ARIA табы)
+   РегионИТ — Интерактивная логика (нативный dialog, заявки в Telegram, меню, табы)
    ========================================================================== */
 
 (function () {
@@ -143,9 +143,44 @@
     });
   }
 
-  // Единая обработка всех форм обратного звонка (диалог + встроенные формы)
+  function ensureSubmitErrorBox(form) {
+    let box = form.querySelector('[data-error="submit"]');
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "form-error form-submit-error";
+      box.setAttribute("data-error", "submit");
+      box.setAttribute("role", "alert");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn && submitBtn.parentElement) {
+        submitBtn.insertAdjacentElement("afterend", box);
+      } else {
+        form.appendChild(box);
+      }
+    }
+    return box;
+  }
+
+  function ensureHoneypotField(form) {
+    let hp = form.querySelector('input[name="website"]');
+    if (!hp) {
+      hp = document.createElement("input");
+      hp.type = "text";
+      hp.name = "website";
+      hp.className = "hp-field";
+      hp.tabIndex = -1;
+      hp.autocomplete = "off";
+      hp.setAttribute("aria-hidden", "true");
+      form.appendChild(hp);
+    }
+    return hp;
+  }
+
+  // Единая обработка всех форм обратного звонка с отправкой в Telegram через send-lead.php
   document.querySelectorAll("[data-callback-form]").forEach(function (form) {
-    form.addEventListener("submit", function (event) {
+    const honeypotField = ensureHoneypotField(form);
+    const submitErrorBox = ensureSubmitErrorBox(form);
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       const container = form.closest("[data-form-wrapper]") || form.parentElement;
       clearErrors(container);
@@ -153,6 +188,7 @@
       const nameField = form.querySelector('input[name="name"]');
       const phoneField = form.querySelector('input[name="phone"]');
       const contextField = form.querySelector('input[name="context"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
 
       const nameVal = nameField ? nameField.value.trim() : "";
       const phoneVal = phoneField ? phoneField.value.trim() : "";
@@ -186,39 +222,71 @@
       const payload = {
         name: nameVal,
         phone: phoneVal,
-        context: contextField ? contextField.value : "Заявка с сайта",
         page: window.location.pathname.split("/").pop() || "index.html",
-        createdAt: new Date().toISOString()
+        pageTitle: document.title,
+        context: contextField ? contextField.value : "Заявка с сайта",
+        url: window.location.href,
+        createdAt: new Date().toISOString(),
+        website: honeypotField ? honeypotField.value.trim() : ""
       };
 
-      try {
-        const history = JSON.parse(localStorage.getItem("regionit_leads") || "[]");
-        history.push(payload);
-        localStorage.setItem("regionit_leads", JSON.stringify(history));
-      } catch (e) {
-        // Игнорируем ограничения localStorage
+      const defaultBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправка...";
       }
 
-      /*
-       * Для подключения к реальному бэкенду / Битрикс24 / 1С / Telegram-боту:
-       * fetch("https://your-endpoint.example/lead", {
-       *   method: "POST",
-       *   headers: { "Content-Type": "application/json" },
-       *   body: JSON.stringify(payload)
-       * });
-       */
+      try {
+        const response = await fetch("send-lead.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
 
-      const successBox = container ? container.querySelector("[data-form-success]") : null;
-      const summaryName = successBox ? successBox.querySelector("[data-lead-name]") : null;
-      const summaryPhone = successBox ? successBox.querySelector("[data-lead-phone]") : null;
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (parseErr) {
+          result = null;
+        }
 
-      if (summaryName) summaryName.textContent = nameVal;
-      if (summaryPhone) summaryPhone.textContent = phoneVal;
+        if (!response.ok || !result || !result.ok) {
+          const msg = result && result.error
+            ? result.error
+            : "Не удалось отправить заявку. Попробуйте позже.";
+          throw new Error(msg);
+        }
 
-      form.style.display = "none";
-      if (successBox) {
-        successBox.classList.add("visible");
-        successBox.focus();
+        try {
+          const history = JSON.parse(localStorage.getItem("regionit_leads") || "[]");
+          history.push(payload);
+          localStorage.setItem("regionit_leads", JSON.stringify(history));
+        } catch (storageErr) {
+          // Игнорируем ограничения localStorage
+        }
+
+        const successBox = container ? container.querySelector("[data-form-success]") : null;
+        const summaryName = successBox ? successBox.querySelector("[data-lead-name]") : null;
+        const summaryPhone = successBox ? successBox.querySelector("[data-lead-phone]") : null;
+
+        if (summaryName) summaryName.textContent = nameVal;
+        if (summaryPhone) summaryPhone.textContent = phoneVal;
+
+        form.style.display = "none";
+        if (successBox) {
+          successBox.classList.add("visible");
+          successBox.focus();
+        }
+      } catch (err) {
+        submitErrorBox.textContent = err && err.message
+          ? err.message
+          : "Не удалось отправить заявку. Попробуйте позже.";
+        submitErrorBox.classList.add("visible");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
       }
     });
   });
