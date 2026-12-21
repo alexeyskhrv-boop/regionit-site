@@ -9,12 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=0.2.1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к основному контенту</a>
 
   <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar-inner">
+        <a class="topbar-link topbar-phone" href="tel:+78184548550">Тел.: 8 (8184) 548 550, доб. 121</a>
+        <a class="topbar-link" href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a>
+        <a class="topbar-link topbar-site" href="http://buisnesstime.ru/">buisnesstime.ru</a>
+      </div>
+    </div>
+
     <div class="container header-inner">
       <a class="brand-link" href="index.html">
         <img class="brand-logo" src="logo-regionit.svg" alt="РегионИТ">
@@ -49,6 +57,11 @@
         <a class="nav-link" href="tariffs.html">Тарифы</a>
         <a class="nav-link active" href="solutions.html" aria-current="page">Наши решения</a>
       </nav>
+      <div class="mobile-contacts">
+        <span>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></span>
+        <span>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></span>
+        <span>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></span>
+      </div>
       <button class="btn btn-primary w-full" type="button" data-open-callback data-context="Консультация по решению «Поговори с 1С»">
         Заказать звонок
       </button>
@@ -154,6 +167,14 @@
                 Отправить заявку
               </button>
               <p class="form-note">Отправка формы подтверждает согласие на обработку контактных данных для обратного звонка.</p>
+              <div class="self-contact-box">
+                <div class="self-contact-title">Связаться самостоятельно:</div>
+                <div class="self-contact-items">
+                  <span>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></span>
+                  <span>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></span>
+                  <span>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></span>
+                </div>
+              </div>
             </form>
 
             <div class="form-success" data-form-success role="status" aria-live="polite" tabindex="-1">
@@ -162,6 +183,14 @@
               <p class="card-text">
                 Контактные данные (<strong data-lead-name></strong>, <strong data-lead-phone></strong>) переданы менеджеру для обратной связи.
               </p>
+              <div class="self-contact-box">
+                <div class="self-contact-title">Также можно связаться самостоятельно:</div>
+                <div class="self-contact-items">
+                  <span>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></span>
+                  <span>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></span>
+                  <span>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -197,6 +226,9 @@
             <li>Центральный офис: г. Северодвинск</li>
             <li>Филиал: г. Краснодар</li>
             <li>Удалённое обслуживание по всей России</li>
+            <li>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></li>
+            <li>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></li>
+            <li>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></li>
             <li class="footer-cta-row">
               <button class="btn btn-primary btn-sm" type="button" data-open-callback data-context="Обратный звонок (подвал — Поговори с 1С)">
                 Заказать звонок
@@ -236,6 +268,14 @@
           Отправить заявку
         </button>
         <p class="form-note">Менеджер компании свяжется по указанному номеру в рабочее время.</p>
+        <div class="self-contact-box">
+          <div class="self-contact-title">Связаться самостоятельно:</div>
+          <div class="self-contact-items">
+            <span>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></span>
+            <span>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></span>
+            <span>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></span>
+          </div>
+        </div>
       </form>
 
       <div class="form-success" id="modal-callback-success" data-form-success role="status" aria-live="polite" tabindex="-1">
@@ -244,11 +284,19 @@
         <p class="modal-subtitle">
           Контактные данные (<strong data-lead-name></strong>, <strong data-lead-phone></strong>) переданы менеджеру для обратной связи.
         </p>
+        <div class="self-contact-box" style="margin-bottom: 16px;">
+          <div class="self-contact-title">Также можно связаться самостоятельно:</div>
+          <div class="self-contact-items">
+            <span>Телефон: <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></span>
+            <span>Почта: <a href="mailto:saharova@buisnesstime.ru">saharova@buisnesstime.ru</a></span>
+            <span>Сайт: <a href="http://buisnesstime.ru/">buisnesstime.ru</a></span>
+          </div>
+        </div>
         <button class="btn btn-outline btn-sm" type="button" data-close-modal>Закрыть</button>
       </div>
     </div>
   </dialog>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=0.2.1"></script>
 </body>
 </html>
