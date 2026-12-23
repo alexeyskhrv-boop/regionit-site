@@ -1695,9 +1695,14 @@ dialog.callback-dialog::backdrop {
   }
 }
 
+@media (min-width: 821px) {
+  .header-actions {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .main-nav,
-  .header-actions .btn,
   .brand-tag {
     display: none;
   }

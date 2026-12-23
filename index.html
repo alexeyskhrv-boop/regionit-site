@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.2.4">
+  <link rel="stylesheet" href="styles.css?v=0.2.5">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к основному контенту</a>
@@ -37,9 +37,6 @@
       </nav>
 
       <div class="header-actions">
-        <button class="btn btn-primary btn-sm" type="button" data-open-callback data-context="Обратный звонок — О компании">
-          Позвоните мне
-        </button>
         <button class="burger-btn" type="button" aria-label="Открыть меню" aria-expanded="false" data-burger>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -57,7 +54,7 @@
         <a class="nav-link" href="tariffs.html">Тарифы</a>
         <a class="nav-link" href="solutions.html">Наши решения</a>
       </nav>
-      <div class="mobile-contacts">
+      <div class="mobile-contacts" style="margin-bottom: 0;">
         <span>Режим работы: Пн–Пт, 9:00–18:00 (МСК, GMT+3)</span>
         <span>Основной телефон: <a href="tel:+78184548550">8 (8184) 548 550</a></span>
         <span>Основная почта компании: <a href="mailto:mail@buisnesstime.ru">mail@buisnesstime.ru</a></span>
@@ -65,9 +62,6 @@
         <span>Почта отдела продаж: <a href="mailto:saharov.a@buisnesstime.ru">saharov.a@buisnesstime.ru</a></span>
         <span>РегионИТ • домен: buisnesstime.ru</span>
       </div>
-      <button class="btn btn-primary w-full" type="button" data-open-callback data-context="Обратный звонок — О компании">
-        Позвоните мне
-      </button>
     </div>
   </header>
 
@@ -337,7 +331,7 @@
             <div class="eyebrow eyebrow-light">Обратная связь</div>
             <h2>Консультация по услугам и решениям компании</h2>
             <p>
-              Для обсуждения задач предприятия, подбора формата сопровождения или уточнения стоимости необходимо оставить контактные данные. Режим работы: Пн–Пт, 9:00–18:00 (МСК, GMT+3).
+              Для обсуждения задач предприятия, подбора формата сопровождения или уточнения стоимости необходимо оставить контактные данные. Заявки принимаются круглосуточно, менеджер перезвонит в рабочее время: Пн–Пт, 9:00–18:00 (МСК, GMT+3).
             </p>
             <ul class="clean-list clean-list-light">
               <li>Предварительная оценка состава работ и необходимого профиля специалистов</li>
@@ -347,7 +341,7 @@
 
           <div class="cta-form-card" data-form-wrapper>
             <h3 class="cta-form-title">Обратный звонок</h3>
-            <p class="cta-form-sub">Пн–Пт, 9:00–18:00 (МСК, GMT+3)</p>
+            <p class="cta-form-sub">Заявки принимаются круглосуточно. Перезвоним в рабочее время: Пн–Пт, 9:00–18:00 (МСК, GMT+3).</p>
 
             <form data-callback-form novalidate>
               <input type="hidden" name="context" value="Заявка со страницы «О компании»">
@@ -426,11 +420,6 @@
             <li>Основная почта компании: <a href="mailto:mail@buisnesstime.ru">mail@buisnesstime.ru</a></li>
             <li>Отдел продаж (тел.): <a href="tel:+78184548550">8 (8184) 548 550, доб. 121</a></li>
             <li>Отдел продаж (почта): <a href="mailto:saharov.a@buisnesstime.ru">saharov.a@buisnesstime.ru</a></li>
-            <li class="footer-cta-row">
-              <button class="btn btn-primary btn-sm" type="button" data-open-callback data-context="Обратный звонок (подвал — О компании)">
-                Позвоните мне
-              </button>
-            </li>
           </ul>
         </div>
       </div>
@@ -447,7 +436,7 @@
       <button class="modal-close" type="button" aria-label="Закрыть окно" data-close-modal>&times;</button>
       <div class="context-chip" id="modal-context-text">Консультация специалиста ООО «Региональная IT компания»</div>
       <h2 class="modal-title" id="modal-title">Обратный звонок</h2>
-      <p class="modal-subtitle">Укажите имя и номер телефона. Режим работы: Пн–Пт, 9:00–18:00 (МСК, GMT+3).</p>
+      <p class="modal-subtitle">Укажите имя и номер телефона. Заявки принимаются круглосуточно, менеджер перезвонит в рабочее время: Пн–Пт, 9:00–18:00 (МСК, GMT+3).</p>
 
       <form id="modal-callback-form" data-callback-form novalidate>
         <input type="hidden" id="modal-context-input" name="context" value="Консультация специалиста ООО «Региональная IT компания»">
@@ -493,6 +482,6 @@
     </div>
   </dialog>
 
-  <script src="main.js?v=0.2.4"></script>
+  <script src="main.js?v=0.2.5"></script>
 </body>
 </html>
