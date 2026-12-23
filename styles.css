@@ -238,6 +238,11 @@ p {
   font-weight: 700;
 }
 
+.topbar-hours {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 .mobile-contacts {
   display: grid;
   gap: 6px;
