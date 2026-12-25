@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.2.5">
+  <link rel="stylesheet" href="styles.css?v=0.3.1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к основному контенту</a>
@@ -66,6 +66,29 @@
   </header>
 
   <main id="main-content">
+    <!-- Карусель кейсов под шапкой главной страницы -->
+    <section class="cases-section" data-cases-carousel aria-roledescription="carousel" aria-label="Отраслевые решения">
+      <div class="cases-container">
+        <div class="cases-stage">
+          <button class="cases-nav-btn cases-nav-btn--prev" type="button" data-cases-prev aria-label="Предыдущий кейс">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="cases-viewport" data-cases-viewport>
+            <div class="cases-track" data-cases-track></div>
+          </div>
+
+          <button class="cases-nav-btn cases-nav-btn--next" type="button" data-cases-next aria-label="Следующий кейс">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero: презентация компании -->
     <section class="hero">
       <div class="container hero-grid">
@@ -482,6 +505,26 @@
     </div>
   </dialog>
 
-  <script src="main.js?v=0.2.5"></script>
+  <dialog class="case-dialog" id="case-modal" aria-labelledby="case-modal-title" aria-modal="true">
+    <div class="case-dialog-surface">
+      <button class="case-dialog-close" type="button" aria-label="Закрыть окно" data-case-close>&times;</button>
+      <span class="case-dialog-badge">Отраслевое решение</span>
+      <h2 class="case-dialog-title" id="case-modal-title"></h2>
+      <p class="case-dialog-subtitle" id="case-modal-subtitle"></p>
+      <div class="case-dialog-media">
+        <img class="case-dialog-img" id="case-modal-img" src="" alt="">
+      </div>
+      <div class="case-dialog-body" id="case-modal-desc"></div>
+      <div class="case-dialog-actions">
+        <button class="btn btn-primary" type="button" data-case-cta data-open-callback data-context="Консультация по кейсу">
+          Обсудить задачу для вашего бизнеса
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="cases-data.js?v=0.3.1"></script>
+  <script src="cases-carousel.js?v=0.3.1"></script>
+  <script src="main.js?v=0.3.1"></script>
 </body>
 </html>
